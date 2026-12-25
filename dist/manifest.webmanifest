@@ -1,0 +1,19 @@
+{
+  "name": "CrossFlow Lab — Commingled Well & PLT Studio",
+  "short_name": "CrossFlow Lab",
+  "description": "Commingled Multi-Layer Well & PLT Diagnostics Studio — University of Kirkuk, Petroleum Engineering",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F5F1",
+  "theme_color": "#1E2430",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

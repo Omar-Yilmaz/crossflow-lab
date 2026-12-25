@@ -1,0 +1,16 @@
+<Window x:Class="CrossFlowLab.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="CrossFlow Lab — Commingled Multi-Layer Well &amp; PLT Diagnostics Studio"
+        Width="1440"
+        Height="900"
+        MinWidth="1024"
+        MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        Background="#F6F5F1"
+        KeyDown="Window_KeyDown">
+    <Grid>
+        <wv2:WebView2 x:Name="StudioWebView" />
+    </Grid>
+</Window>

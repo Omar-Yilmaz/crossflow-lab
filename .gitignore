@@ -1,0 +1,13 @@
+node_modules/
+release/
+For_Dr_Mohammed_Jawad/
+*.zip
+tsconfig.tsbuildinfo
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+desktop/**/bin/
+desktop/**/obj/
+.DS_Store
+Thumbs.db

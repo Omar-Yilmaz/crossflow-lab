@@ -1,0 +1,356 @@
+@import "tailwindcss";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@import "@fontsource/ibm-plex-sans-arabic/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
+@import "katex/dist/katex.min.css";
+
+/* ============================================================================
+   3-Layer oklch() Token Architecture — Swiss Petro-Physics Instrument Palette
+   ============================================================================ */
+:root {
+  /* Layer 1: Primitives */
+  --raw-alabaster: oklch(97.5% 0.008 85);
+  --raw-vellum: oklch(99.1% 0.004 85);
+  --raw-recess: oklch(94.8% 0.011 85);
+  --raw-grid-minor: oklch(91.5% 0.01 85);
+  --raw-grid-major: oklch(86.5% 0.012 85);
+
+  --raw-ink-900: oklch(20% 0.015 250);
+  --raw-ink-600: oklch(43% 0.018 250);
+  --raw-ink-400: oklch(58% 0.016 250);
+  --raw-border-soft: oklch(86% 0.011 85);
+  --raw-border-frame: oklch(73% 0.015 250);
+
+  --raw-amber-fill: oklch(68% 0.16 65);
+  --raw-amber-ink: oklch(52% 0.155 62);
+  --raw-amber-tint: oklch(95.5% 0.032 72);
+
+  --raw-cobalt-fill: oklch(55% 0.16 245);
+  --raw-cobalt-ink: oklch(45% 0.155 245);
+  --raw-cobalt-tint: oklch(94.8% 0.028 242);
+
+  --raw-crimson-fill: oklch(58% 0.21 25);
+  --raw-crimson-ink: oklch(48% 0.20 25);
+  --raw-crimson-tint: oklch(95.5% 0.035 25);
+
+  --raw-ok-ink: oklch(44% 0.12 155);
+  --raw-ok-tint: oklch(95% 0.025 155);
+
+  /* Layer 2: Semantic Tokens */
+  --surface-canvas: var(--raw-alabaster);
+  --surface-panel: var(--raw-vellum);
+  --surface-recess: var(--raw-recess);
+  --ink-primary: var(--raw-ink-900);
+  --ink-secondary: var(--raw-ink-600);
+  --ink-tertiary: var(--raw-ink-400);
+  --border-subtle: var(--raw-border-soft);
+  --border-frame: var(--raw-border-frame);
+
+  --phase-oil: var(--raw-amber-fill);
+  --phase-oil-ink: var(--raw-amber-ink);
+  --phase-oil-tint: var(--raw-amber-tint);
+
+  --phase-water: var(--raw-cobalt-fill);
+  --phase-water-ink: var(--raw-cobalt-ink);
+  --phase-water-tint: var(--raw-cobalt-tint);
+
+  --signal-crimson: var(--raw-crimson-fill);
+  --signal-crimson-ink: var(--raw-crimson-ink);
+  --signal-crimson-tint: var(--raw-crimson-tint);
+
+  --signal-ok-ink: var(--raw-ok-ink);
+  --signal-ok-tint: var(--raw-ok-tint);
+
+  /* Wellbore Schematic Surface Tokens */
+  --well-shale: oklch(95.5% 0.008 85);
+  --well-shale-hatch: oklch(82% 0.01 85);
+  --well-cement: oklch(88% 0.01 85);
+  --well-cement-dot: oklch(68% 0.01 85);
+  --well-bore: oklch(98.5% 0.005 85);
+  --well-casing: oklch(24% 0.015 250);
+  --well-oil-rock: oklch(93% 0.045 70);
+  --well-water-rock: oklch(92.5% 0.04 242);
+  --well-tree-dark: oklch(30% 0.015 250);
+  --well-tree-mid: oklch(42% 0.015 250);
+  --vernier-cf-rail: oklch(88% 0.08 25);
+
+  /* Layer 3: Component & Typography Tokens */
+  --font-display: 'Space Grotesk', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --radius-outer: 8px;
+  --radius-inner: 5px;
+  --radius-tag: 4px;
+  --border-weight: 1px;
+  --ease-tactile: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Swiss Darkroom Night Mode: matte charcoal anodized instrument chassis (zero dark-neon) */
+[data-theme="dark"] {
+  --raw-grid-minor: oklch(20.5% 0.012 250);
+  --raw-grid-major: oklch(24.5% 0.014 250);
+
+  --surface-canvas: oklch(16.2% 0.012 250);
+  --surface-panel: oklch(20.2% 0.013 250);
+  --surface-recess: oklch(17.6% 0.012 250);
+  --ink-primary: oklch(93.5% 0.008 85);
+  --ink-secondary: oklch(72.5% 0.012 85);
+  --ink-tertiary: oklch(56% 0.012 250);
+  --border-subtle: oklch(29% 0.014 250);
+  --border-frame: oklch(39% 0.016 250);
+
+  --phase-oil: oklch(74% 0.155 68);
+  --phase-oil-ink: oklch(81% 0.145 70);
+  --phase-oil-tint: oklch(26% 0.048 65);
+
+  --phase-water: oklch(65% 0.155 245);
+  --phase-water-ink: oklch(77% 0.13 242);
+  --phase-water-tint: oklch(24.5% 0.048 245);
+
+  --signal-crimson: oklch(64% 0.20 25);
+  --signal-crimson-ink: oklch(77% 0.16 25);
+  --signal-crimson-tint: oklch(26% 0.06 25);
+
+  --signal-ok-ink: oklch(77% 0.13 155);
+  --signal-ok-tint: oklch(24% 0.045 155);
+
+  --well-shale: oklch(22% 0.012 250);
+  --well-shale-hatch: oklch(30% 0.014 250);
+  --well-cement: oklch(28% 0.012 250);
+  --well-cement-dot: oklch(44% 0.014 250);
+  --well-bore: oklch(15.5% 0.012 250);
+  --well-casing: oklch(76% 0.012 85);
+  --well-oil-rock: oklch(27% 0.055 68);
+  --well-water-rock: oklch(25.5% 0.055 245);
+  --well-tree-dark: oklch(68% 0.012 85);
+  --well-tree-mid: oklch(52% 0.014 250);
+  --vernier-cf-rail: oklch(36% 0.09 25);
+}
+
+/* DataShow Projector Mode: boosted contrast, thicker strokes, high legibility */
+[data-datashow="true"] {
+  --surface-canvas: oklch(99.4% 0.003 85);
+  --surface-panel: oklch(100% 0 0);
+  --surface-recess: oklch(95.8% 0.007 85);
+  --ink-primary: oklch(14% 0.015 250);
+  --ink-secondary: oklch(34% 0.018 250);
+  --border-subtle: oklch(78% 0.012 250);
+  --border-frame: oklch(54% 0.018 250);
+  --border-weight: 1.5px;
+}
+
+/* Base & Browser Surface Polishing */
+html {
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html[data-datashow="true"] {
+  font-size: 15.5px;
+}
+
+html[dir="rtl"] {
+  font-family: var(--font-arabic);
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] * {
+  letter-spacing: 0 !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--surface-canvas);
+  background-image:
+    linear-gradient(to right, var(--raw-grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--raw-grid-minor) 1px, transparent 1px),
+    linear-gradient(to right, var(--raw-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--raw-grid-major) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+  background-position: -1px -1px;
+  color: var(--ink-primary);
+  caret-color: var(--phase-water-ink);
+}
+
+::selection {
+  background-color: oklch(86% 0.075 65);
+  color: var(--ink-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--phase-water-ink);
+  outline-offset: 2px;
+}
+
+/* Custom hairline scrollbars matching blueprint aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-recess);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-frame);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-secondary);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.instrument-frame {
+  background-color: var(--surface-panel);
+  border: var(--border-weight) solid var(--border-frame);
+  border-radius: var(--radius-outer);
+}
+
+.instrument-cell {
+  background-color: var(--surface-recess);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-inner);
+}
+
+.tactile-btn {
+  transition:
+    background-color 150ms var(--ease-tactile),
+    border-color 150ms var(--ease-tactile),
+    color 150ms var(--ease-tactile),
+    transform 120ms var(--ease-tactile);
+}
+.tactile-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Tactile Vernier Range Input */
+input[type="range"].vernier-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  cursor: ew-resize;
+}
+input[type="range"].vernier-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: transparent;
+}
+input[type="range"].vernier-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 28px;
+  margin-top: -11px;
+  border-radius: 4px;
+  background: var(--ink-primary);
+  border: 2px solid var(--surface-panel);
+  box-shadow: 0 2px 6px oklch(20% 0.015 250 / 0.25);
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 4px,
+    oklch(82% 0.01 85) 4px,
+    oklch(82% 0.01 85) 5.5px
+  );
+  transition: transform 140ms var(--ease-tactile), background-color 140ms var(--ease-tactile);
+}
+input[type="range"].vernier-range::-webkit-slider-thumb:hover {
+  transform: scale(1.06);
+}
+input[type="range"].vernier-range::-moz-range-thumb {
+  width: 22px;
+  height: 28px;
+  border-radius: 4px;
+  background: var(--ink-primary);
+  border: 2px solid var(--surface-panel);
+  box-shadow: 0 2px 6px oklch(20% 0.015 250 / 0.25);
+}
+
+/* KaTeX refinement for alabaster paper */
+.katex {
+  font-size: 1.02em;
+  color: var(--ink-primary);
+}
+.katex-display {
+  margin: 0.45em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================================
+   A4 Engineering Report Print Stylesheet (210mm x 297mm)
+   ============================================================================ */
+.print-only-report {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111827 !important;
+    font-size: 10pt !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-report {
+    display: block !important;
+  }
+
+  .print-only-report svg {
+    max-width: none !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .print-only-report .grid-major {
+    stroke-width: 0.3mm !important;
+  }
+  .print-only-report .grid-minor {
+    stroke-width: 0.15mm !important;
+  }
+  .print-only-report .curve-primary {
+    stroke-width: 0.45mm !important;
+  }
+
+  .print-page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+}
